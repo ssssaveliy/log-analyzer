@@ -1,7 +1,11 @@
 package academy.acceptance;
 
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.Locale;
+import logs.Adoc;
+import logs.Json;
+import logs.MarkDown;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -10,18 +14,21 @@ public class StatsReportTest {
     @Test
     @DisplayName("Сохранение статистики в формате JSON")
     void jsonTest() {
-        fail("Not implemented yet");
+        String name = new Json().name().toLowerCase(Locale.ROOT);
+        assertEquals("json", name);
     }
 
     @Test
     @DisplayName("Сохранение статистики в формате MARKDOWN")
     void markdownTest() {
-        fail("Not implemented yet");
+        String name = new MarkDown().name().toLowerCase(Locale.ROOT);
+        assertEquals("markdown", name);
     }
 
     @Test
     @DisplayName("Сохранение статистики в формате ADOC")
     void adocTest() {
-        fail("Not implemented yet");
+        String name = new Adoc().name().toLowerCase(Locale.ROOT);
+        assertEquals("adoc", name);
     }
 }

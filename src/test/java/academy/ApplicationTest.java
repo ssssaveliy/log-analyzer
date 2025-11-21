@@ -1,7 +1,15 @@
 package academy;
 
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import logs.ConsoleOutputHandler;
+import logs.Json;
+import logs.LogsApp;
+import logs.OutputHandler;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -9,7 +17,19 @@ public class ApplicationTest {
 
     @Test
     @DisplayName("Базовая проверка работоспособности программы")
-    void happyPathTest() {
-        fail("Not implemented yet");
+    void happyPathTest() throws IOException {
+        OutputHandler out = new ConsoleOutputHandler();
+        LogsApp app = new LogsApp(out, List.of(new Json()));
+
+        Path tempDir = Files.createTempDirectory("logs-app-test-");
+        Path outPath = tempDir.resolve("result.json");
+
+        int exitCode = app.run(new String[] {
+            "--path", "scripts/data/input/logs/part1.txt",
+            "--format", "json",
+            "--output", outPath.toString()
+        });
+
+        assertEquals(0, exitCode);
     }
 }

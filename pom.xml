@@ -477,7 +477,7 @@
                     <configuration>
                         <archive>
                             <manifest>
-                                <mainClass>academy.Application</mainClass>
+                                <mainClass>logs.Main</mainClass>
                             </manifest>
                         </archive>
                     </configuration>

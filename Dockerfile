@@ -6,4 +6,4 @@ WORKDIR /app
 USER nobody
 COPY target/hw3-logs-1.0.jar ./app.jar
 
-ENTRYPOINT ["java", "-cp", "app.jar", "academy.Application"]
+ENTRYPOINT ["java", "-cp", "app.jar", "logs.Main"]
