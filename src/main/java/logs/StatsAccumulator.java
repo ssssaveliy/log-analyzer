@@ -137,7 +137,9 @@ public final class StatsAccumulator {
     }
 
     private static double round2(double value) {
-        return new BigDecimal(value).setScale(2, RoundingMode.HALF_UP).doubleValue();
+        return new BigDecimal(Double.toString(value))
+                .setScale(2, RoundingMode.HALF_UP)
+                .doubleValue();
     }
 
     private String httpStatusName(int code) {
