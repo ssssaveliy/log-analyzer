@@ -22,13 +22,10 @@ public final class Json implements Format {
         List<String> fileNames = new ArrayList<>();
         for (String string : statistics.files()) {
             String base = string;
-            try {
-                Path path = Path.of(string);
-                Path fileName = path.getFileName();
-                if (fileName != null) {
-                    base = fileName.toString();
-                }
-            } catch (Exception ignored) {
+            Path path = Path.of(string);
+            Path fileName = path.getFileName();
+            if (fileName != null) {
+                base = fileName.toString();
             }
             fileNames.add(base);
         }

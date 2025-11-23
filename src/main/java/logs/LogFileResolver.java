@@ -28,7 +28,8 @@ public final class LogFileResolver {
 
         Path path = Path.of(pathPattern);
 
-        String fileName = path.getFileName() != null ? path.getFileName().toString() : "";
+        Path fileNamePath = path.getFileName();
+        String fileName = fileNamePath != null ? fileNamePath.toString() : "";
         boolean hasWildcard = fileName.contains("*") || fileName.contains("?") || fileName.contains("[");
 
         if (!hasWildcard) {

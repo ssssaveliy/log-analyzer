@@ -89,7 +89,9 @@ public final class LogsApp {
                 }
             }
 
-            String outNameLower = outPath.getFileName().toString().toLowerCase(Locale.ROOT);
+            Path outFileName = outPath.getFileName();
+            String outNameLower = (outFileName != null ? outFileName.toString() : "")
+                .toLowerCase(Locale.ROOT);
             if ((formatName.equals("json") && !outNameLower.endsWith(".json"))
                     || (formatName.equals("markdown") && !outNameLower.endsWith(".md"))
                     || (formatName.equals("adoc") && !outNameLower.endsWith(".ad"))) {
