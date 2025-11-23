@@ -14,6 +14,9 @@ public final class LogFileResolver {
     private static final Logger LOGGER = LogManager.getLogger(LogFileResolver.class);
 
     public List<LogSource> resolve(String pathPattern) throws IOException {
+        if (pathPattern == null || pathPattern.isBlank()) {
+            throw new IllegalArgumentException("Path pattern must not be null or blank");
+        }
         LOGGER.info("Resolving path pattern: {}", pathPattern);
         List<LogSource> result = new ArrayList<>();
 
@@ -70,7 +73,15 @@ public final class LogFileResolver {
     }
 
     private boolean isSupportedExtension(Path path) {
-        String name = path.getFileName().toString().toLowerCase();
+        if (path == null) {
+            return false;
+        }
+        Path fileName = path.getFileName();
+        if (fileName == null) {
+            return false;
+        }
+
+        String name = fileName.toString().toLowerCase();
         return name.endsWith(".log") || name.endsWith(".txt");
     }
 }

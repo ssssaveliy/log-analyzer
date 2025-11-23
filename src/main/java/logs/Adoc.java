@@ -19,20 +19,20 @@ public class Adoc implements Format {
         writer.write("|===\n");
         writer.write("|Метрика |Значение\n");
 
-        writer.write(String.format(Locale.ROOT, "|Файл(-ы) |`%s`\n", String.join("`, `", statistics.files())));
-        writer.write(String.format(Locale.ROOT, "|Количество запросов |%,d\n", statistics.totalRequestsCount()));
+        writer.write(String.format(Locale.ROOT, "|Файл(-ы) |`%s`%n", String.join("`, `", statistics.files())));
+        writer.write(String.format(Locale.ROOT, "|Количество запросов |%,d%n", statistics.totalRequestsCount()));
 
         ResponseSizeStats rs = statistics.responseSizeInBytes();
-        writer.write(String.format(Locale.ROOT, "|Средний размер ответа |%fb\n", rs.averageBytes()));
-        writer.write(String.format(Locale.ROOT, "|Макс. размер ответа |%fb\n", rs.maxBytes()));
-        writer.write(String.format(Locale.ROOT, "|95p размера ответа |%fb\n", rs.p95Bytes()));
+        writer.write(String.format(Locale.ROOT, "|Средний размер ответа |%fb%n", rs.averageBytes()));
+        writer.write(String.format(Locale.ROOT, "|Макс. размер ответа |%fb%n", rs.maxBytes()));
+        writer.write(String.format(Locale.ROOT, "|95p размера ответа |%fb%n", rs.p95Bytes()));
         writer.write("|===\n\n");
 
         writer.write("== Запрашиваемые ресурсы (топ-10)\n\n");
         writer.write("|===\n");
         writer.write("|Ресурс |Количество\n");
         for (ResourceStat r : statistics.resources()) {
-            writer.write(String.format(Locale.ROOT, "|`%s` |%,d\n", r.resource(), r.totalRequestsCount()));
+            writer.write(String.format(Locale.ROOT, "|`%s` |%,d%n", r.resource(), r.totalRequestsCount()));
         }
         writer.write("|===\n\n");
 
@@ -40,7 +40,7 @@ public class Adoc implements Format {
         writer.write("|===\n");
         writer.write("|Код |Имя |Количество\n");
         for (ResponseCodeStat r : statistics.responseCodes()) {
-            writer.write(String.format(Locale.ROOT, "|%d |%s |%,d\n", r.code(), r.name(), r.totalResponsesCount()));
+            writer.write(String.format(Locale.ROOT, "|%d |%s |%,d%n", r.code(), r.name(), r.totalResponsesCount()));
         }
         writer.write("|===\n\n");
 
@@ -51,7 +51,7 @@ public class Adoc implements Format {
             for (RequestPerDateStat r : statistics.requestsPerDate()) {
                 writer.write(String.format(
                         Locale.ROOT,
-                        "|%s |%s |%,d |%.2f\n",
+                        "|%s |%s |%,d |%.2f%n",
                         r.date(),
                         r.weekday(),
                         r.totalRequestsCount(),

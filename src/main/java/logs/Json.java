@@ -23,7 +23,11 @@ public final class Json implements Format {
         for (String string : statistics.files()) {
             String base = string;
             try {
-                base = Path.of(string).getFileName().toString();
+                Path path = Path.of(string);
+                Path fileName = path.getFileName();
+                if (fileName != null) {
+                    base = fileName.toString();
+                }
             } catch (Exception ignored) {
             }
             fileNames.add(base);

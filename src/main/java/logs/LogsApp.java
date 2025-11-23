@@ -29,6 +29,11 @@ public final class LogsApp {
 
     public int run(String[] args) {
         try {
+            if (args == null) {
+                out.displayMessageString("No arguments");
+                return 2;
+            }
+
             LOGGER.info("LogsApp started with args: {}", (Object) args);
             Parsed parsed = ArgParser.parse(args);
             LOGGER.debug("Parsed options: {}", parsed.options());
@@ -46,6 +51,10 @@ public final class LogsApp {
             }
 
             List<String> pathPatterns = ArgParser.reqListOfPath(opts, "path");
+            if (pathPatterns == null || pathPatterns.isEmpty()) {
+                out.displayMessageString("At least one --path must be provided" + System.lineSeparator());
+                return 2;
+            }
             LOGGER.info("Path patterns: {}", pathPatterns);
 
             String formatName = ArgParser.requiredPath(opts, "format").toLowerCase(Locale.ROOT);
@@ -59,6 +68,9 @@ public final class LogsApp {
             }
 
             String outputPath = ArgParser.requiredPath(opts, "output");
+            if (outputPath == null) {
+                throw new IllegalArgumentException("Missing required parameter: --output");
+            }
             Path outPath = Path.of(outputPath);
 
             if (Files.exists(outPath)) {

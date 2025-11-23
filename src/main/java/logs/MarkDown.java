@@ -26,30 +26,30 @@ public class MarkDown implements Format {
         writer.write("|:---------------------:|-------------:|\n");
 
         writer.write(String.format(
-                Locale.ROOT, "|       Файл(-ы)        | `%s` |\n", String.join("`, `", statistics.files())));
+                Locale.ROOT, "|       Файл(-ы)        | `%s` |%n", String.join("`, `", statistics.files())));
 
         String startDate = formatBoundaryDate(statistics.requestsPerDate(), statistics.filterFromIso(), true);
         String endDate = formatBoundaryDate(statistics.requestsPerDate(), statistics.filterToIso(), false);
 
-        writer.write(String.format(Locale.ROOT, "|    Начальная дата     | %s |\n", startDate));
-        writer.write(String.format(Locale.ROOT, "|     Конечная дата     | %s |\n", endDate));
+        writer.write(String.format(Locale.ROOT, "|    Начальная дата     | %s |%n", startDate));
+        writer.write(String.format(Locale.ROOT, "|     Конечная дата     | %s |%n", endDate));
 
-        writer.write(String.format(Locale.ROOT, "|  Количество запросов  | %d |\n", statistics.totalRequestsCount()));
+        writer.write(String.format(Locale.ROOT, "|  Количество запросов  | %d |%n", statistics.totalRequestsCount()));
 
         ResponseSizeStats responseSizeStats = statistics.responseSizeInBytes();
 
-        writer.write(String.format(Locale.ROOT, "| Средний размер ответа | %fb |\n", responseSizeStats.averageBytes()));
+        writer.write(String.format(Locale.ROOT, "| Средний размер ответа | %fb |%n", responseSizeStats.averageBytes()));
 
-        writer.write(String.format(Locale.ROOT, "|  Макс. размер ответа  | %fb |\n", responseSizeStats.maxBytes()));
+        writer.write(String.format(Locale.ROOT, "|  Макс. размер ответа  | %fb |%n", responseSizeStats.maxBytes()));
 
-        writer.write(String.format(Locale.ROOT, "|  95p размера ответа   | %fb |\n\n", responseSizeStats.p95Bytes()));
+        writer.write(String.format(Locale.ROOT, "|  95p размера ответа   | %fb |%n%n", responseSizeStats.p95Bytes()));
 
         writer.write("## Запрашиваемые ресурсы (топ-10)\n\n");
         writer.write("|     Ресурс      | Количество |\n");
         writer.write("|:---------------:|-----------:|\n");
         for (ResourceStat resourceStat : statistics.resources()) {
             writer.write(String.format(
-                    Locale.ROOT, "| `%s` | %d |\n", resourceStat.resource(), resourceStat.totalRequestsCount()));
+                    Locale.ROOT, "| `%s` | %d |%n", resourceStat.resource(), resourceStat.totalRequestsCount()));
         }
         writer.write("\n");
 
@@ -59,7 +59,7 @@ public class MarkDown implements Format {
         for (ResponseCodeStat responseCodeStat : statistics.responseCodes()) {
             writer.write(String.format(
                     Locale.ROOT,
-                    "| %d | %s | %d |\n",
+                    "| %d | %s | %d |%n",
                     responseCodeStat.code(),
                     responseCodeStat.name(),
                     responseCodeStat.totalResponsesCount()));
@@ -73,7 +73,7 @@ public class MarkDown implements Format {
             for (RequestPerDateStat requestPerDateStat : statistics.requestsPerDate()) {
                 writer.write(String.format(
                         Locale.ROOT,
-                        "| %s | %s | %d | %.2f |\n",
+                        "| %s | %s | %d | %.2f |%n",
                         requestPerDateStat.date(),
                         requestPerDateStat.weekday(),
                         requestPerDateStat.totalRequestsCount(),
