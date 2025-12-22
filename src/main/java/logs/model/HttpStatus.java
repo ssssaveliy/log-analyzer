@@ -32,13 +32,15 @@ public enum HttpStatus {
         return reason;
     }
 
-    public int code() { return code; }
+    public int code() {
+        return code;
+    }
 
     public static String reasonByCode(int code) {
         return Arrays.stream(values())
-            .filter(s -> s.code == code)
-            .map(HttpStatus::reason)
-            .findFirst()
-            .orElse("Unknown");
+                .filter(s -> s.code == code)
+                .map(HttpStatus::reason)
+                .findFirst()
+                .orElse("Unknown");
     }
 }

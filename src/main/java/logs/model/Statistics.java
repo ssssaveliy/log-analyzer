@@ -1,23 +1,10 @@
 package logs.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-
 import java.util.Collections;
 import java.util.List;
 
 public record Statistics(
-    List<String> files,
-    long totalRequestsCount,
-    ResponseSizeStats responseSizeInBytes,
-    List<ResourceStat> resources,
-    List<ResponseCodeStat> responseCodes,
-    List<RequestPerDateStat> requestsPerDate,
-    List<String> uniqueProtocols,
-    String filterFromIso,
-    String filterToIso,
-    @JsonIgnore boolean datesCollected) {
-
-    public Statistics(
         List<String> files,
         long totalRequestsCount,
         ResponseSizeStats responseSizeInBytes,
@@ -27,7 +14,19 @@ public record Statistics(
         List<String> uniqueProtocols,
         String filterFromIso,
         String filterToIso,
-        boolean datesCollected) {
+        @JsonIgnore boolean datesCollected) {
+
+    public Statistics(
+            List<String> files,
+            long totalRequestsCount,
+            ResponseSizeStats responseSizeInBytes,
+            List<ResourceStat> resources,
+            List<ResponseCodeStat> responseCodes,
+            List<RequestPerDateStat> requestsPerDate,
+            List<String> uniqueProtocols,
+            String filterFromIso,
+            String filterToIso,
+            boolean datesCollected) {
 
         this.files = safeList(files);
         this.totalRequestsCount = totalRequestsCount;

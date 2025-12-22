@@ -2,11 +2,8 @@ package academy;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.util.List;
-import logs.output.ConsoleOutputHandler;
-import logs.format.Format;
-import logs.format.Json;
 import logs.cli.LogsApp;
+import logs.output.ConsoleOutputHandler;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

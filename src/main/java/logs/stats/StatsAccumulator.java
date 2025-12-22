@@ -7,13 +7,12 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.HashMap;
 import java.util.Set;
 import java.util.TreeSet;
-
 import logs.model.HttpStatus;
 import logs.model.RequestPerDateStat;
 import logs.model.ResourceStat;
@@ -107,8 +106,7 @@ public final class StatsAccumulator {
                 protoc,
                 filterFromIso,
                 filterToIso,
-                true
-        );
+                true);
     }
 
     private ResponseSizeStats calculateResponseSizeStatistics() {
@@ -129,15 +127,12 @@ public final class StatsAccumulator {
         }
 
         return resourceCounts.entrySet().stream()
-            .sorted(
-                Comparator
-                    .<Map.Entry<String, Long>>comparingLong(Map.Entry::getValue)
-                    .reversed()
-                    .thenComparing(Map.Entry::getKey)
-            )
-            .limit(TOP_RESOURCES_LIMIT)
-            .map(entry -> new ResourceStat(entry.getKey(), entry.getValue()))
-            .toList();
+                .sorted(Comparator.<Map.Entry<String, Long>>comparingLong(Map.Entry::getValue)
+                        .reversed()
+                        .thenComparing(Map.Entry::getKey))
+                .limit(TOP_RESOURCES_LIMIT)
+                .map(entry -> new ResourceStat(entry.getKey(), entry.getValue()))
+                .toList();
     }
 
     private List<ResponseCodeStat> calculateResponseCodeStatistics() {
@@ -146,13 +141,10 @@ public final class StatsAccumulator {
         }
 
         return statusCounts.entrySet().stream()
-            .sorted(Map.Entry.comparingByKey())
-            .map(entry -> new ResponseCodeStat(
-                entry.getKey(),
-                HttpStatus.reasonByCode(entry.getKey()),
-                entry.getValue()
-            ))
-            .toList();
+                .sorted(Map.Entry.comparingByKey())
+                .map(entry ->
+                        new ResponseCodeStat(entry.getKey(), HttpStatus.reasonByCode(entry.getKey()), entry.getValue()))
+                .toList();
     }
 
     private List<RequestPerDateStat> calculateRequestsPerDateStatistics() {
@@ -161,27 +153,20 @@ public final class StatsAccumulator {
         }
 
         return dateCounts.entrySet().stream()
-            .sorted(Map.Entry.comparingByKey())
-            .map(entry -> {
-                LocalDate date = entry.getKey();
-                long count = entry.getValue();
+                .sorted(Map.Entry.comparingByKey())
+                .map(entry -> {
+                    LocalDate date = entry.getKey();
+                    long count = entry.getValue();
 
-                double percentage = 100.0 * (double) count / (double) totalRequests;
-                double roundedPercentage = roundToTwoDecimalPlaces(percentage);
+                    double percentage = 100.0 * (double) count / (double) totalRequests;
+                    double roundedPercentage = roundToTwoDecimalPlaces(percentage);
 
-                String dateStr = DATE_FMT.format(date);
-                String weekday = date
-                    .getDayOfWeek()
-                    .getDisplayName(TextStyle.FULL, Locale.ENGLISH);
+                    String dateStr = DATE_FMT.format(date);
+                    String weekday = date.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.ENGLISH);
 
-                return new RequestPerDateStat(
-                    dateStr,
-                    weekday,
-                    count,
-                    roundedPercentage
-                );
-            })
-            .toList();
+                    return new RequestPerDateStat(dateStr, weekday, count, roundedPercentage);
+                })
+                .toList();
     }
 
     private static double calculateNinetyFifthPercentile(List<Long> values) {
@@ -205,7 +190,7 @@ public final class StatsAccumulator {
 
     private static double roundToTwoDecimalPlaces(double value) {
         return new BigDecimal(Double.toString(value))
-            .setScale(DECIMAL_SCALE, RoundingMode.HALF_UP)
-            .doubleValue();
+                .setScale(DECIMAL_SCALE, RoundingMode.HALF_UP)
+                .doubleValue();
     }
 }

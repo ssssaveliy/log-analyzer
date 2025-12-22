@@ -10,10 +10,10 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.List;
 import logs.io.LogFileResolver;
-import logs.parser.LogParser;
-import logs.parser.LogRecord;
 import logs.io.LogSource;
 import logs.io.UrlLogSource;
+import logs.parser.LogParser;
+import logs.parser.LogRecord;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

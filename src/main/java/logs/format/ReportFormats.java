@@ -7,10 +7,9 @@ import java.util.function.Supplier;
 public final class ReportFormats {
 
     private static final Map<String, Supplier<Format>> FACTORIES = Map.of(
-        "adoc", Adoc::new,
-        "json", Json::new,
-        "markdown", MarkDown::new
-    );
+            "adoc", Adoc::new,
+            "json", Json::new,
+            "markdown", MarkDown::new);
 
     private ReportFormats() {}
 

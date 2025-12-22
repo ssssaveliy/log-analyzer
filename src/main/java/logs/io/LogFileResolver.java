@@ -1,11 +1,10 @@
 package logs.io;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
 import java.io.IOException;
 import java.util.List;
 import java.util.Objects;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public final class LogFileResolver {
 
@@ -14,10 +13,7 @@ public final class LogFileResolver {
     private final List<LogSourceResolver> delegates;
 
     public LogFileResolver() {
-        this.delegates = List.of(
-            new HttpLogSourceResolver(),
-            new FileSystemLogSourceResolver()
-        );
+        this.delegates = List.of(new HttpLogSourceResolver(), new FileSystemLogSourceResolver());
     }
 
     public List<LogSource> resolve(String pathPattern) throws IOException {

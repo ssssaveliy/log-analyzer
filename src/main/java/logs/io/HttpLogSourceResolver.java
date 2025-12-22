@@ -1,11 +1,11 @@
 package logs.io;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import java.io.IOException;
 import java.net.URI;
 import java.util.List;
 import java.util.Objects;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public final class HttpLogSourceResolver implements LogSourceResolver {
 
@@ -15,8 +15,7 @@ public final class HttpLogSourceResolver implements LogSourceResolver {
 
     @Override
     public boolean supports(String pattern) {
-        return pattern != null
-            && (pattern.startsWith("http://") || pattern.startsWith("https://"));
+        return pattern != null && (pattern.startsWith("http://") || pattern.startsWith("https://"));
     }
 
     @Override

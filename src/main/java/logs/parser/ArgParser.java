@@ -27,8 +27,7 @@ public final class ArgParser {
         ALLOWED_KEYS = Collections.unmodifiableSet(keys);
     }
 
-    private ArgParser() {
-    }
+    private ArgParser() {}
 
     public static Set<String> allowedKeys() {
         return ALLOWED_KEYS;

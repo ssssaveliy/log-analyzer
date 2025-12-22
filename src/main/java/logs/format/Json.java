@@ -2,12 +2,11 @@ package logs.format;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
-import logs.model.Statistics;
 import java.io.IOException;
 import java.io.Writer;
 import java.util.EnumSet;
 import java.util.Objects;
-
+import logs.model.Statistics;
 
 public final class Json implements Format {
 
@@ -29,9 +28,7 @@ public final class Json implements Format {
     }
 
     @Override
-    public void write(Statistics statistics,
-                      Writer writer,
-                      EnumSet<ReportSection> sections) throws IOException {
+    public void write(Statistics statistics, Writer writer, EnumSet<ReportSection> sections) throws IOException {
         Objects.requireNonNull(statistics, "statistics must not be null");
         Objects.requireNonNull(writer, "writer must not be null");
         Objects.requireNonNull(sections, "sections must not be null");

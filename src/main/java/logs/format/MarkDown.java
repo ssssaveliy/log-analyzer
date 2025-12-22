@@ -1,16 +1,16 @@
 package logs.format;
 
-import logs.model.RequestPerDateStat;
-import logs.model.ResourceStat;
-import logs.model.ResponseCodeStat;
-import logs.model.ResponseSizeStats;
-import logs.model.Statistics;
 import java.io.IOException;
 import java.io.Writer;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import logs.model.RequestPerDateStat;
+import logs.model.ResourceStat;
+import logs.model.ResponseCodeStat;
+import logs.model.ResponseSizeStats;
+import logs.model.Statistics;
 
 public final class MarkDown implements Format {
 
@@ -27,9 +27,7 @@ public final class MarkDown implements Format {
     }
 
     @Override
-    public void write(Statistics statistics,
-                      Writer writer,
-                      EnumSet<ReportSection> sections) throws IOException {
+    public void write(Statistics statistics, Writer writer, EnumSet<ReportSection> sections) throws IOException {
         Objects.requireNonNull(statistics, "statistics must not be null");
         Objects.requireNonNull(writer, "writer must not be null");
         Objects.requireNonNull(sections, "sections must not be null");
@@ -71,12 +69,7 @@ public final class MarkDown implements Format {
         writer.write("|:---------------:|-----------:|\n");
 
         for (ResourceStat r : statistics.resources()) {
-            writer.write(String.format(
-                Locale.ROOT,
-                "| `%s` | %,d |\n",
-                r.resource(),
-                r.totalRequestsCount()
-            ));
+            writer.write(String.format(Locale.ROOT, "| `%s` | %,d |\n", r.resource(), r.totalRequestsCount()));
         }
         writer.write("\n");
     }
@@ -87,13 +80,8 @@ public final class MarkDown implements Format {
         writer.write("|:---:|:---------------------:|-----------:|\n");
 
         for (ResponseCodeStat r : statistics.responseCodes()) {
-            writer.write(String.format(
-                Locale.ROOT,
-                "| %d | %s | %,d |\n",
-                r.code(),
-                r.name(),
-                r.totalResponsesCount()
-            ));
+            writer.write(
+                    String.format(Locale.ROOT, "| %d | %s | %,d |\n", r.code(), r.name(), r.totalResponsesCount()));
         }
         writer.write("\n");
     }
@@ -110,13 +98,12 @@ public final class MarkDown implements Format {
         for (RequestPerDateStat r : statistics.requestsPerDate()) {
             String date = r.date();
             writer.write(String.format(
-                Locale.ROOT,
-                "| %s | %s | %,d | %.2f |\n",
-                date,
-                r.weekday(),
-                r.totalRequestsCount(),
-                r.totalRequestsPercentage()
-            ));
+                    Locale.ROOT,
+                    "| %s | %s | %,d | %.2f |\n",
+                    date,
+                    r.weekday(),
+                    r.totalRequestsCount(),
+                    r.totalRequestsPercentage()));
         }
         writer.write("\n");
     }

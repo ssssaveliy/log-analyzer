@@ -1,23 +1,21 @@
 package logs.format;
 
+import java.io.IOException;
+import java.io.Writer;
+import java.util.EnumSet;
+import java.util.Locale;
+import java.util.Objects;
 import logs.model.RequestPerDateStat;
 import logs.model.ResourceStat;
 import logs.model.ResponseCodeStat;
 import logs.model.ResponseSizeStats;
 import logs.model.Statistics;
 
-import java.io.IOException;
-import java.io.Writer;
-import java.util.EnumSet;
-import java.util.Locale;
-import java.util.Objects;
-
 public final class Adoc implements Format {
 
     private Writer writer;
 
-    public Adoc() {
-    }
+    public Adoc() {}
 
     @Override
     public String name() {
@@ -30,9 +28,7 @@ public final class Adoc implements Format {
     }
 
     @Override
-    public void write(Statistics statistics,
-                      Writer writer,
-                      EnumSet<ReportSection> sections) throws IOException {
+    public void write(Statistics statistics, Writer writer, EnumSet<ReportSection> sections) throws IOException {
         Objects.requireNonNull(statistics, "statistics must not be null");
         Objects.requireNonNull(writer, "writer must not be null");
         Objects.requireNonNull(sections, "sections must not be null");
@@ -77,16 +73,8 @@ public final class Adoc implements Format {
         writeln("|===");
         writeln("|Метрика |Значение");
 
-        writer.write(String.format(
-            Locale.ROOT,
-            "|Файл(-ы) |`%s`%n",
-            String.join("`, `", statistics.files())
-        ));
-        writer.write(String.format(
-            Locale.ROOT,
-            "|Количество запросов |%,d%n",
-            statistics.totalRequestsCount()
-        ));
+        writer.write(String.format(Locale.ROOT, "|Файл(-ы) |`%s`%n", String.join("`, `", statistics.files())));
+        writer.write(String.format(Locale.ROOT, "|Количество запросов |%,d%n", statistics.totalRequestsCount()));
 
         ResponseSizeStats rs = statistics.responseSizeInBytes();
         writer.write(String.format(Locale.ROOT, "|Средний размер ответа |%fb%n", rs.averageBytes()));
@@ -105,12 +93,7 @@ public final class Adoc implements Format {
         writeln("|Ресурс |Количество");
 
         for (ResourceStat r : statistics.resources()) {
-            writer.write(String.format(
-                Locale.ROOT,
-                "|`%s` |%,d%n",
-                r.resource(),
-                r.totalRequestsCount()
-            ));
+            writer.write(String.format(Locale.ROOT, "|`%s` |%,d%n", r.resource(), r.totalRequestsCount()));
         }
 
         writeln("|===");
@@ -125,13 +108,7 @@ public final class Adoc implements Format {
         writeln("|Код |Имя |Количество");
 
         for (ResponseCodeStat r : statistics.responseCodes()) {
-            writer.write(String.format(
-                Locale.ROOT,
-                "|%d |%s |%,d%n",
-                r.code(),
-                r.name(),
-                r.totalResponsesCount()
-            ));
+            writer.write(String.format(Locale.ROOT, "|%d |%s |%,d%n", r.code(), r.name(), r.totalResponsesCount()));
         }
 
         writeln("|===");
@@ -148,13 +125,12 @@ public final class Adoc implements Format {
 
             for (RequestPerDateStat r : statistics.requestsPerDate()) {
                 writer.write(String.format(
-                    Locale.ROOT,
-                    "|%s |%s |%,d |%.2f%n",
-                    r.date(),
-                    r.weekday(),
-                    r.totalRequestsCount(),
-                    r.totalRequestsPercentage()
-                ));
+                        Locale.ROOT,
+                        "|%s |%s |%,d |%.2f%n",
+                        r.date(),
+                        r.weekday(),
+                        r.totalRequestsCount(),
+                        r.totalRequestsPercentage()));
             }
 
             writeln("|===");

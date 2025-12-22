@@ -1,10 +1,9 @@
 package logs.format;
 
-import logs.model.Statistics;
-
 import java.io.IOException;
 import java.io.Writer;
 import java.util.EnumSet;
+import logs.model.Statistics;
 
 public interface Format {
     String name();

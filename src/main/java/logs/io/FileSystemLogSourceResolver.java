@@ -1,14 +1,13 @@
 package logs.io;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
 import java.io.IOException;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.util.*;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public final class FileSystemLogSourceResolver implements LogSourceResolver {
 
@@ -16,14 +15,11 @@ public final class FileSystemLogSourceResolver implements LogSourceResolver {
 
     private static final Set<String> SUPPORTED_EXTENSIONS = Set.of(".log", ".txt");
 
-    public FileSystemLogSourceResolver() {
-    }
+    public FileSystemLogSourceResolver() {}
 
     @Override
     public boolean supports(String pattern) {
-        return pattern != null
-            && !pattern.startsWith("http://")
-            && !pattern.startsWith("https://");
+        return pattern != null && !pattern.startsWith("http://") && !pattern.startsWith("https://");
     }
 
     @Override
@@ -36,8 +32,7 @@ public final class FileSystemLogSourceResolver implements LogSourceResolver {
 
         Path fileNamePath = path.getFileName();
         String fileName = fileNamePath != null ? fileNamePath.toString() : "";
-        boolean hasWildcard =
-            fileName.contains("*") || fileName.contains("?") || fileName.contains("[");
+        boolean hasWildcard = fileName.contains("*") || fileName.contains("?") || fileName.contains("[");
 
         List<LogSource> result = new ArrayList<>();
 
@@ -50,8 +45,7 @@ public final class FileSystemLogSourceResolver implements LogSourceResolver {
             }
             if (!isSupportedExtension(path)) {
                 throw new IllegalArgumentException(
-                    "Unsupported file extension (only .log, .txt are supported): " + path
-                );
+                        "Unsupported file extension (only .log, .txt are supported): " + path);
             }
 
             LOGGER.info("Resolved single log file: {}", path);
