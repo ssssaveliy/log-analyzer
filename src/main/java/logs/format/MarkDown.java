@@ -54,13 +54,13 @@ public final class MarkDown implements Format {
 
         writer.write("|        Метрика        |          Значение |\n");
         writer.write("|:---------------------:|------------------:|\n");
-        writer.write(String.format(Locale.ROOT, "|       Файл(-ы)        | %s |\n", filesJoined));
-        writer.write(String.format(Locale.ROOT, "|  Количество запросов  | %,d |\n", statistics.totalRequestsCount()));
+        writer.write(String.format(Locale.ROOT, "|       Файл(-ы)        | %s |%n", filesJoined));
+        writer.write(String.format(Locale.ROOT, "|  Количество запросов  | %,d |%n", statistics.totalRequestsCount()));
 
         ResponseSizeStats rs = statistics.responseSizeInBytes();
-        writer.write(String.format(Locale.ROOT, "| Средний размер ответа | %.0fb |\n", rs.averageBytes()));
-        writer.write(String.format(Locale.ROOT, "|  Макс. размер ответа  | %.0fb |\n", rs.maxBytes()));
-        writer.write(String.format(Locale.ROOT, "|  95p размера ответа   | %.0fb |\n\n", rs.p95Bytes()));
+        writer.write(String.format(Locale.ROOT, "| Средний размер ответа | %.0fb |%n", rs.averageBytes()));
+        writer.write(String.format(Locale.ROOT, "|  Макс. размер ответа  | %.0fb |%n", rs.maxBytes()));
+        writer.write(String.format(Locale.ROOT, "|  95p размера ответа   | %.0fb |%n%n", rs.p95Bytes()));
     }
 
     private void writeResources(Statistics statistics, Writer writer) throws IOException {
@@ -69,7 +69,7 @@ public final class MarkDown implements Format {
         writer.write("|:---------------:|-----------:|\n");
 
         for (ResourceStat r : statistics.resources()) {
-            writer.write(String.format(Locale.ROOT, "| `%s` | %,d |\n", r.resource(), r.totalRequestsCount()));
+            writer.write(String.format(Locale.ROOT, "| `%s` | %,d |%n", r.resource(), r.totalRequestsCount()));
         }
         writer.write("\n");
     }
@@ -81,7 +81,7 @@ public final class MarkDown implements Format {
 
         for (ResponseCodeStat r : statistics.responseCodes()) {
             writer.write(
-                    String.format(Locale.ROOT, "| %d | %s | %,d |\n", r.code(), r.name(), r.totalResponsesCount()));
+                    String.format(Locale.ROOT, "| %d | %s | %,d |%n", r.code(), r.name(), r.totalResponsesCount()));
         }
         writer.write("\n");
     }
@@ -99,7 +99,7 @@ public final class MarkDown implements Format {
             String date = r.date();
             writer.write(String.format(
                     Locale.ROOT,
-                    "| %s | %s | %,d | %.2f |\n",
+                    "| %s | %s | %,d | %.2f |%n",
                     date,
                     r.weekday(),
                     r.totalRequestsCount(),

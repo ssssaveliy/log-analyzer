@@ -53,7 +53,10 @@ public final class FileSystemLogSourceResolver implements LogSourceResolver {
             return result;
         }
 
-        Path dir = path.getParent() != null ? path.getParent() : Path.of(".");
+        Path parent = path.getParent();
+        Path dir;
+        dir = Objects.requireNonNullElseGet(parent, () -> Path.of("."));
+
         LOGGER.info("Resolving glob '{}' in directory '{}'", fileName, dir);
 
         try (DirectoryStream<Path> stream = Files.newDirectoryStream(dir, fileName)) {
