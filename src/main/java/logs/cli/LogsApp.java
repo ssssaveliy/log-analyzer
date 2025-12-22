@@ -1,4 +1,4 @@
-package logs;
+package logs.cli;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -12,19 +12,26 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
+import logs.format.Format;
+import logs.format.ReportFormats;
+import logs.io.LogFileResolver;
+import logs.io.LogSource;
+import logs.model.Statistics;
+import logs.output.OutputHandler;
+import logs.parser.ArgParser;
+import logs.parser.LogParser;
+import logs.parser.LogRecord;
+import logs.parser.Parsed;
+import logs.stats.StatsAccumulator;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public final class LogsApp {
     private static final Logger LOGGER = LogManager.getLogger(LogsApp.class);
     private final OutputHandler out;
-    private final Map<String, Format> formatMap;
-    private static final Set<String> allowedKeys = Set.of("path", "format", "output", "from", "to");
 
-    public LogsApp(OutputHandler out, List<Format> formats) {
+    public LogsApp(OutputHandler out) {
         this.out = out;
-        this.formatMap = formats.stream().collect(Collectors.toMap(f -> f.name().toLowerCase(Locale.ROOT), f -> f));
     }
 
     public int run(String[] args) {
@@ -36,40 +43,45 @@ public final class LogsApp {
 
             LOGGER.info("LogsApp started with args: {}", (Object) args);
             Parsed parsed = ArgParser.parse(args);
-            LOGGER.debug("Parsed options: {}", parsed.options());
             Map<String, List<String>> opts = parsed.options();
+            LOGGER.debug("Parsed options: {}", opts);
 
             if (opts == null || opts.isEmpty()) {
                 out.displayMessageString("No arguments provided\n");
                 return 2;
             }
 
+            Set<String> allowedKeys = ArgParser.allowedKeys();
             for (String key : opts.keySet()) {
                 if (!allowedKeys.contains(key)) {
                     throw new IllegalArgumentException("Unsupported parameter: --" + key);
                 }
             }
 
-            List<String> pathPatterns = ArgParser.reqListOfPath(opts, "path");
-            if (pathPatterns == null || pathPatterns.isEmpty()) {
+            List<String> pathPatterns = ArgParser.reqListOfPath(opts, ArgParser.OPT_PATH);
+            if (pathPatterns.isEmpty()) {
                 out.displayMessageString("At least one --path must be provided" + System.lineSeparator());
                 return 2;
             }
             LOGGER.info("Path patterns: {}", pathPatterns);
 
-            String formatName = ArgParser.requiredPath(opts, "format").toLowerCase(Locale.ROOT);
+            String formatName = ArgParser.requiredPath(opts, ArgParser.OPT_FORMAT);
+            formatName = formatName.toLowerCase(Locale.ROOT);
 
-            Format format = formatMap.get(formatName);
-            LOGGER.info("Selected output format: {}", formatName);
-
-            if (format == null) {
-                out.displayMessageString("Unsupported format: " + formatName + "\n");
+            Format format;
+            try {
+                format = ReportFormats.create(formatName);
+            } catch (IllegalArgumentException e) {
+                LOGGER.warn("Unsupported format: {}", formatName);
+                out.displayMessageString(e.getMessage() + System.lineSeparator());
                 return 2;
             }
 
-            String outputPath = ArgParser.requiredPath(opts, "output");
+            LOGGER.info("Selected output format: {}", formatName);
+
+            String outputPath = ArgParser.requiredPath(opts, ArgParser.OPT_OUTPUT);
             if (outputPath == null) {
-                throw new IllegalArgumentException("Missing required parameter: --output");
+                throw new IllegalArgumentException("Missing required parameter: --" + ArgParser.OPT_OUTPUT);
             }
             Path outPath = Path.of(outputPath);
 
@@ -98,8 +110,8 @@ public final class LogsApp {
                 return 2;
             }
 
-            String fromRaw = ArgParser.optionalPath(opts, "from").orElse(null);
-            String toRaw = ArgParser.optionalPath(opts, "to").orElse(null);
+            String fromRaw = ArgParser.optionalPath(opts, ArgParser.OPT_FROM).orElse(null);
+            String toRaw = ArgParser.optionalPath(opts, ArgParser.OPT_TO).orElse(null);
 
             LocalDate fromDate = null;
             LocalDate toDate = null;

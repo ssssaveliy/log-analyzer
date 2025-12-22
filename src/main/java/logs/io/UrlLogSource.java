@@ -1,4 +1,4 @@
-package logs;
+package logs.io;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -9,6 +9,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import logs.model.HttpStatus;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -38,13 +39,14 @@ public final class UrlLogSource implements LogSource {
 
             int code = response.statusCode();
             LOGGER.info("Received HTTP {} from {}", code, uri);
-            if (code == 404) {
+            if (code == HttpStatus.NOT_FOUND.code()) {
                 LOGGER.warn("Remote file not found (404): {}", uri);
-                throw new IOException("Remote file not found (404): " + uri);
+                throw new IOException("Remote file not found: " + uri);
             }
-            if (code >= 400) {
-                LOGGER.warn("Remote server returned error status {} for {}", code, uri);
-                throw new IOException("Remote server returned status " + code + " for: " + uri);
+            if (code >= HttpStatus.BAD_REQUEST.code()) {
+                String reason = HttpStatus.reasonByCode(code);
+                LOGGER.warn("Remote server returned {} {} for {}", code, reason, uri);
+                throw new IOException("Remote server returned " + code + " " + reason + " for: " + uri);
             }
 
             return new BufferedReader(new InputStreamReader(response.body(), StandardCharsets.UTF_8));

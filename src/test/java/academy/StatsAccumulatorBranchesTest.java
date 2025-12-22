@@ -2,8 +2,8 @@ package academy;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import logs.Statistics;
-import logs.StatsAccumulator;
+import logs.model.Statistics;
+import logs.stats.StatsAccumulator;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

@@ -9,11 +9,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.List;
-import logs.LogFileResolver;
-import logs.LogParser;
-import logs.LogRecord;
-import logs.LogSource;
-import logs.UrlLogSource;
+import logs.io.LogFileResolver;
+import logs.parser.LogParser;
+import logs.parser.LogRecord;
+import logs.io.LogSource;
+import logs.io.UrlLogSource;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

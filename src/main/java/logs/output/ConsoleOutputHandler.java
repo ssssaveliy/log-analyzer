@@ -1,4 +1,4 @@
-package logs;
+package logs.output;
 
 public class ConsoleOutputHandler implements OutputHandler {
     public ConsoleOutputHandler() {}

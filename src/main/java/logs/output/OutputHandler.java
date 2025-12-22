@@ -1,4 +1,4 @@
-package logs;
+package logs.output;
 
 public interface OutputHandler {
     void displayMessageString(String message);

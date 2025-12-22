@@ -1,4 +1,4 @@
-package logs;
+package logs.io;
 
 import java.io.BufferedReader;
 import java.io.IOException;

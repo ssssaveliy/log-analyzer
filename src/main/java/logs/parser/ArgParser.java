@@ -1,54 +1,79 @@
-package logs;
+package logs.parser;
 
 import java.util.*;
 
 public final class ArgParser {
+    public static final String OPT_PATH = "path";
+    public static final String OPT_FORMAT = "format";
+    public static final String OPT_OUTPUT = "output";
+    public static final String OPT_FROM = "from";
+    public static final String OPT_TO = "to";
 
-    private ArgParser() {}
+    private static final Map<String, OptionDescriptor> BY_LONG = new HashMap<>();
+    private static final Map<String, OptionDescriptor> BY_SHORT = new HashMap<>();
+    private static final Set<String> ALLOWED_KEYS;
 
-    private static final Map<String, String> SHORT_MAP = Map.of(
-            "p", "path",
-            "f", "format",
-            "o", "output");
+    static {
+        for (OptionDescriptor d : OptionDescriptor.values()) {
+            BY_LONG.put(d.longName, d);
+            if (d.shortName != null) {
+                BY_SHORT.put(d.shortName, d);
+            }
+        }
+        Set<String> keys = new LinkedHashSet<>();
+        for (OptionDescriptor d : OptionDescriptor.values()) {
+            keys.add(d.longName);
+        }
+        ALLOWED_KEYS = Collections.unmodifiableSet(keys);
+    }
+
+    private ArgParser() {
+    }
+
+    public static Set<String> allowedKeys() {
+        return ALLOWED_KEYS;
+    }
 
     public static Parsed parse(String[] argv) {
         Map<String, List<String>> opts = new LinkedHashMap<>();
-        String lastOption = null;
+        OptionDescriptor lastOption = null;
 
         for (int i = 0; i < argv.length; i++) {
-            String string = argv[i];
+            String token = argv[i];
 
-            if (string.startsWith("--")) {
-                String body = string.substring(2);
-                int index = body.indexOf('=');
+            if (token.startsWith("--")) {
+                String body = token.substring(2);
+                int idx = body.indexOf('=');
 
-                String key;
-                String val;
-                if (index >= 0) {
-                    key = body.substring(0, index).toLowerCase(Locale.ROOT);
-                    val = body.substring(index + 1);
-                    if (key.isEmpty()) {
-                        throw new IllegalArgumentException("Invalid option: " + string);
-                    }
+                String keyPart;
+                String value;
+                if (idx >= 0) {
+                    keyPart = body.substring(0, idx);
+                    value = body.substring(idx + 1);
                 } else {
-                    key = body.toLowerCase(Locale.ROOT);
-                    val = extractValue(argv, i, key);
+                    keyPart = body;
+                    value = extractValue(argv, i, "--" + body);
                     i++;
                 }
 
-                putOption(opts, key, val);
-                lastOption = key;
+                String key = keyPart.toLowerCase(Locale.ROOT);
+                OptionDescriptor desc = BY_LONG.get(key);
+                if (desc == null) {
+                    throw new IllegalArgumentException("Unknown option --" + key);
+                }
+
+                putOption(opts, desc.longName, value);
+                lastOption = desc;
                 continue;
             }
 
-            if (string.startsWith("-") && string.length() > 1) {
-                String body = string.substring(1);
+            if (token.startsWith("-") && token.length() > 1) {
+                String body = token.substring(1);
 
-                String flag = body.substring(0, 1);
-                String key = SHORT_MAP.get(flag);
-
-                if (key == null) {
-                    throw new IllegalArgumentException("Unknown option -" + flag);
+                String shortFlag = body.substring(0, 1);
+                OptionDescriptor desc = BY_SHORT.get(shortFlag);
+                if (desc == null) {
+                    throw new IllegalArgumentException("Unknown option -" + shortFlag);
                 }
 
                 String value;
@@ -59,25 +84,25 @@ public final class ArgParser {
                         value = body.substring(1);
                     }
                     if (value.isEmpty()) {
-                        value = extractValue(argv, i, flag);
+                        value = extractValue(argv, i, "-" + shortFlag);
                         i++;
                     }
                 } else {
-                    value = extractValue(argv, i, flag);
+                    value = extractValue(argv, i, "-" + shortFlag);
                     i++;
                 }
 
-                putOption(opts, key, value);
-                lastOption = key;
+                putOption(opts, desc.longName, value);
+                lastOption = desc;
                 continue;
             }
 
-            if ("path".equals(lastOption)) {
-                putOption(opts, "path", string);
+            if (lastOption == OptionDescriptor.PATH) {
+                putOption(opts, lastOption.longName, token);
                 continue;
             }
 
-            throw new IllegalArgumentException("Unexpected argument: " + string);
+            throw new IllegalArgumentException("Unexpected argument: " + token);
         }
 
         return new Parsed(opts);

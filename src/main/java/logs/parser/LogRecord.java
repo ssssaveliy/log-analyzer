@@ -1,4 +1,4 @@
-package logs;
+package logs.parser;
 
 import java.time.LocalDateTime;
 

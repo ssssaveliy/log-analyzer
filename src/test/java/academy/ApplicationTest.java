@@ -6,10 +6,10 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import logs.ConsoleOutputHandler;
-import logs.Json;
-import logs.LogsApp;
-import logs.OutputHandler;
+import logs.output.ConsoleOutputHandler;
+import logs.format.Json;
+import logs.cli.LogsApp;
+import logs.output.OutputHandler;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -19,7 +19,7 @@ public class ApplicationTest {
     @DisplayName("Базовая проверка работоспособности программы")
     void happyPathTest() throws IOException {
         OutputHandler out = new ConsoleOutputHandler();
-        LogsApp app = new LogsApp(out, List.of(new Json()));
+        LogsApp app = new LogsApp(out);
 
         Path tempDir = Files.createTempDirectory("logs-app-test-");
         Path outPath = tempDir.resolve("result.json");

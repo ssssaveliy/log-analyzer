@@ -7,10 +7,10 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import logs.LogParser;
-import logs.LogRecord;
-import logs.Statistics;
-import logs.StatsAccumulator;
+import logs.parser.LogParser;
+import logs.parser.LogRecord;
+import logs.model.Statistics;
+import logs.stats.StatsAccumulator;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

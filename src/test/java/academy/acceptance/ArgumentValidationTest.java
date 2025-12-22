@@ -7,11 +7,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.stream.Stream;
-import logs.Adoc;
-import logs.ConsoleOutputHandler;
-import logs.Json;
-import logs.LogsApp;
-import logs.MarkDown;
+import logs.format.Adoc;
+import logs.output.ConsoleOutputHandler;
+import logs.format.Json;
+import logs.cli.LogsApp;
+import logs.format.MarkDown;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -22,7 +22,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 public class ArgumentValidationTest {
 
     private LogsApp newApp() {
-        return new LogsApp(new ConsoleOutputHandler(), List.of(new Json(), new MarkDown(), new Adoc()));
+        return new LogsApp(new ConsoleOutputHandler());
     }
 
     private Path newTempOutputPath() throws IOException {

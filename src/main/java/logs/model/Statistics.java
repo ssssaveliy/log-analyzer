@@ -1,9 +1,23 @@
-package logs;
+package logs.model;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.util.Collections;
 import java.util.List;
 
 public record Statistics(
+    List<String> files,
+    long totalRequestsCount,
+    ResponseSizeStats responseSizeInBytes,
+    List<ResourceStat> resources,
+    List<ResponseCodeStat> responseCodes,
+    List<RequestPerDateStat> requestsPerDate,
+    List<String> uniqueProtocols,
+    String filterFromIso,
+    String filterToIso,
+    @JsonIgnore boolean datesCollected) {
+
+    public Statistics(
         List<String> files,
         long totalRequestsCount,
         ResponseSizeStats responseSizeInBytes,
@@ -12,27 +26,23 @@ public record Statistics(
         List<RequestPerDateStat> requestsPerDate,
         List<String> uniqueProtocols,
         String filterFromIso,
-        String filterToIso) {
+        String filterToIso,
+        boolean datesCollected) {
 
-    public Statistics(
-            List<String> files,
-            long totalRequestsCount,
-            ResponseSizeStats responseSizeInBytes,
-            List<ResourceStat> resources,
-            List<ResponseCodeStat> responseCodes,
-            List<RequestPerDateStat> requestsPerDate,
-            List<String> uniqueProtocols,
-            String filterFromIso,
-            String filterToIso) {
-        this.files = List.copyOf(files);
+        this.files = safeList(files);
         this.totalRequestsCount = totalRequestsCount;
         this.responseSizeInBytes = responseSizeInBytes;
-        this.resources = List.copyOf(resources);
-        this.responseCodes = List.copyOf(responseCodes);
-        this.requestsPerDate = List.copyOf(requestsPerDate);
-        this.uniqueProtocols = List.copyOf(uniqueProtocols);
+        this.resources = safeList(resources);
+        this.responseCodes = safeList(responseCodes);
+        this.requestsPerDate = safeList(requestsPerDate);
+        this.uniqueProtocols = safeList(uniqueProtocols);
         this.filterFromIso = filterFromIso;
         this.filterToIso = filterToIso;
+        this.datesCollected = datesCollected;
+    }
+
+    private static <T> List<T> safeList(List<T> list) {
+        return list == null ? List.of() : List.copyOf(list);
     }
 
     @Override
@@ -58,5 +68,11 @@ public record Statistics(
     @Override
     public List<String> uniqueProtocols() {
         return Collections.unmodifiableList(uniqueProtocols);
+    }
+
+    @JsonIgnore
+    @Override
+    public boolean datesCollected() {
+        return datesCollected;
     }
 }

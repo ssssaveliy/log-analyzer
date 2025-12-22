@@ -1,4 +1,4 @@
-package logs;
+package logs.parser;
 
 import java.util.List;
 import java.util.Map;

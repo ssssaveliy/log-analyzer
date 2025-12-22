@@ -3,18 +3,17 @@ package academy;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.List;
-import logs.ConsoleOutputHandler;
-import logs.Format;
-import logs.Json;
-import logs.LogsApp;
+import logs.output.ConsoleOutputHandler;
+import logs.format.Format;
+import logs.format.Json;
+import logs.cli.LogsApp;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 public class LogsAppBranchesTest {
 
     private LogsApp newApp(ConsoleOutputHandler out) {
-        List<Format> formats = List.of(new Json());
-        return new LogsApp(out, formats);
+        return new LogsApp(out);
     }
 
     @Test
